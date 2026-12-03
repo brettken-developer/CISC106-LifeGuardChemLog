@@ -107,8 +107,8 @@ def index(state: State) -> Page:
     return Page(state, [
         Header("Pool Chemical Log"),
         "Current pool: " + state.current_pool,
-        "Current day: " + str(state.current_day),
-        "Unsafe readings so far: " + str(state.unsafe_count),
+        " | Current day: " + str(state.current_day),
+        " | Unsafe readings so far: " + str(state.unsafe_count),
         Button("Log a reading", enter_reading),
         Button("Today's readings", todays_reading),
         Button("All past readings", past_reading),
@@ -119,7 +119,7 @@ def enter_reading(state: State) -> Page:
     """Second page - form with the 6 textboxes."""
     return Page(state, [
         Header("Enter a Reading"),
-        "Pool:", TextBox("pool", state.current_pool),
+        "Pool:", SelectBox("pool", ["Main Pool", "Kiddie Pool"], state.current_pool),
         "Time (ex: 1030):", TextBox("time", ""),
         "pH:", TextBox("ph", ""),
         "Chlorine (ppm):", TextBox("chlorine", ""),
@@ -284,4 +284,3 @@ assert_equal(s.current_day, 1)
 
 #start server
 start_server(State([], 1, "Main Pool", 0))
-
